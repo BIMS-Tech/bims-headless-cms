@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ServicesGrid } from './ServicesGrid';
 
 import { IconChevronRight } from '@src/components/shared/icons/FigmaIcons';
+import { MaskedText, Reveal } from '@src/components/shared/motion';
 
 /**
  * Page copy, kept in one place so it can be lifted into Contentful later without
@@ -49,34 +50,41 @@ export default function ServicesPage() {
         />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 pb-20 pt-32 text-center sm:pt-36 lg:gap-8 lg:px-8 lg:pb-28 lg:pt-40">
           <h1 className="max-w-[728px] font-montserrat text-[32px] font-bold leading-[1.15] text-black sm:text-5xl lg:text-[64px]">
-            {content.hero.title}
+            <MaskedText play delay={120} text={content.hero.title} />
           </h1>
-          <p className="max-w-[728px] font-inter text-base leading-[22px] text-black">
+          <p
+            className="rise-in max-w-[728px] font-inter text-base leading-[22px] text-black"
+            style={{ '--delay': '560ms' } as React.CSSProperties}
+          >
             {content.hero.body}
           </p>
           <Link
             href="#our-services"
-            className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+            className="rise-in press flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
+            style={{ '--delay': '680ms' } as React.CSSProperties}
           >
             {content.hero.cta}
-            <IconChevronRight className="h-[15px] w-[10px]" />
+            <IconChevronRight className="arrow h-[15px] w-[10px]" />
           </Link>
         </div>
       </section>
 
       {/* ── Service catalogue ── */}
       <section id="our-services" className="mx-auto mt-16 max-w-7xl px-6 pb-4 lg:mt-24 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+        <Reveal
+          variant="mask"
+          className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-16"
+        >
           <div className="flex flex-col gap-2 lg:max-w-[438px]">
-            <p className="font-inter text-sm uppercase text-black">{content.grid.eyebrow}</p>
+            <p className="eyebrow font-inter text-sm uppercase text-black">{content.grid.eyebrow}</p>
             <h2 className="font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-              {content.grid.title}
+              <MaskedText text={content.grid.title} />
             </h2>
           </div>
-          <p className="font-inter text-base leading-[22px] text-black lg:max-w-[434px] lg:pt-7">
+          <p className="reveal-after font-inter text-base leading-[22px] text-black lg:max-w-[434px] lg:pt-7">
             {content.grid.body}
           </p>
-        </div>
+        </Reveal>
 
         <ServicesGrid />
       </section>

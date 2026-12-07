@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 import { IconChevronRight, IconTarget } from '@src/components/shared/icons/FigmaIcons';
+import { MaskedText, Reveal } from '@src/components/shared/motion';
 import { findService, relatedServices, services } from '@src/lib/services';
 
 interface ServiceDetailProps {
@@ -52,12 +53,15 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 pb-20 pt-32 text-center sm:pt-36 lg:px-8 lg:pb-24 lg:pt-40">
           <Link
             href="/services"
-            className="font-inter text-sm font-medium text-primary transition-opacity hover:opacity-70"
+            className="rise-in font-inter text-sm font-medium text-primary"
           >
-            ← All services
+            ← <span className="link-line">All services</span>
           </Link>
 
-          <div className="flex h-[86px] w-[86px] items-center justify-center rounded-full bg-primary shadow-control">
+          <div
+            className="pop-in flex h-[86px] w-[86px] items-center justify-center rounded-full bg-primary shadow-control"
+            style={{ '--delay': '80ms' } as React.CSSProperties}
+          >
             <Image
               src={service.icon}
               alt=""
@@ -68,23 +72,30 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
             />
           </div>
 
-          <span className="rounded-full bg-light-blue px-4 py-1.5 font-inter text-sm text-primary">
+          <span
+            className="rise-in rounded-full bg-light-blue px-4 py-1.5 font-inter text-sm text-primary"
+            style={{ '--delay': '160ms' } as React.CSSProperties}
+          >
             {service.group}
           </span>
 
           <h1 className="max-w-[860px] font-montserrat text-[32px] font-bold leading-[1.15] text-black sm:text-5xl lg:text-[56px]">
-            {service.name}
+            <MaskedText play delay={220} text={service.name} />
           </h1>
-          <p className="max-w-[683px] font-inter text-base leading-[25px] text-black">
+          <p
+            className="rise-in max-w-[683px] font-inter text-base leading-[25px] text-black"
+            style={{ '--delay': '560ms' } as React.CSSProperties}
+          >
             {service.overview ?? service.description}
           </p>
 
           <Link
             href="/contact"
-            className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+            className="rise-in press flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
+            style={{ '--delay': '680ms' } as React.CSSProperties}
           >
             Talk to us about this
-            <IconChevronRight className="h-[15px] w-[10px]" />
+            <IconChevronRight className="arrow h-[15px] w-[10px]" />
           </Link>
         </div>
       </section>
@@ -92,17 +103,19 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
       {/* ── What's included — only when the copy exists ── */}
       {service.highlights && service.highlights.length > 0 && (
         <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-          <h2 className="text-center font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-            What&apos;s included
-          </h2>
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+          <Reveal variant="mask">
+            <h2 className="text-center font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
+              <MaskedText text="What's included" />
+            </h2>
+          </Reveal>
+          <Reveal variant="group" className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
             {service.highlights.map(item => (
               <div key={item} className="flex gap-4 rounded-xl bg-white p-6 shadow-card">
                 <IconTarget className="h-6 w-6 shrink-0 text-primary" />
                 <p className="font-inter text-base leading-[25px] text-black">{item}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </section>
       )}
 
@@ -110,14 +123,14 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
       {related.length > 0 && (
         <section className="w-screen bg-light-blue py-16 lg:py-24" style={{ marginLeft: 'calc(50% - 50vw)' }}>
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
-            <div className="flex flex-col gap-2">
-              <p className="font-inter text-sm uppercase text-black">More in {service.group}</p>
+            <Reveal variant="mask" className="flex flex-col gap-2">
+              <p className="eyebrow font-inter text-sm uppercase text-black">More in {service.group}</p>
               <h2 className="font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-                Related services
+                <MaskedText text="Related services" />
               </h2>
-            </div>
+            </Reveal>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <Reveal variant="group" className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {related.map(other => (
                 <Link
                   key={other.slug}
@@ -144,7 +157,7 @@ export default function ServiceDetailPage({ params }: ServiceDetailProps) {
                   </div>
                 </Link>
               ))}
-            </div>
+            </Reveal>
           </div>
         </section>
       )}

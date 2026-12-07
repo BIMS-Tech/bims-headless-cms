@@ -2,6 +2,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
+import { TestimonialCarousel } from './TestimonialCarousel';
+
+import { CountUp, MaskedText, Reveal } from '@src/components/shared/motion';
+import { testimonials } from '@src/lib/testimonials';
+
 const LottieHero = dynamic(
   () => import('@src/components/shared/lottie/LottieHero').then(m => m.LottieHero),
   { ssr: false }
@@ -24,7 +29,7 @@ const CheckIcon = () => (
 );
 
 const ArrowRight = ({ color = 'white' }: { color?: string }) => (
-  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" className="arrow">
     <path d="M5.75 11.75L10 7.5L5.75 3.25" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -44,15 +49,99 @@ const GiyapayLogo = () => (
   </svg>
 );
 
-const featureList = [
-  'Multi-currency support for global operations',
-  'Real-time transaction monitoring and reporting',
-  'Seamless checkout experiences that convert',
-  'Enterprise-grade security and compliance',
-];
+interface Product {
+  name: string;
+  /** Screenshot or product shot beside the copy. */
+  image: { src: string; alt: string; width: number; height: number };
+  /** Square mark in the white tile. */
+  icon: { src: string; alt: string; width: number; height: number };
+  wordmark: { src: string; alt: string; width: number; height: number; className: string };
+  tagline: string;
+  description: string;
+  features: string[];
+  cta: { label: string; href: string; external?: boolean };
+}
 
-// Hidden until real client testimonials replace the placeholder copy.
-const SHOW_TESTIMONIALS = false;
+/**
+ * The product rows under "Solutions that Drive Business Impact", in display order.
+ * Rows alternate automatically: white with the image on the left, then tinted with
+ * the image on the right.
+ */
+const products: Product[] = [
+  {
+    name: 'Giyapay',
+    image: { src: '/home/Frame1000006632.png', alt: 'Giyapay platform', width: 607, height: 342 },
+    icon: { src: '/home/Rectangle.png', alt: 'giyapay icon', width: 38, height: 38 },
+    wordmark: { src: '/home/2021Picture1011.png', alt: 'giyapay', width: 185, height: 81, className: 'h-16' },
+    tagline: 'Seamless Payment Processing',
+    description:
+      'A comprehensive payment solution designed for modern businesses. Accept payments across multiple channels with enterprise-grade security and real-time reporting.',
+    features: [
+      'Multi-currency support for global operations',
+      'Real-time transaction monitoring and reporting',
+      'Seamless checkout experiences that convert',
+      'Enterprise-grade security and compliance',
+    ],
+    cta: { label: 'Explore Giyapay', href: 'https://giyapay.com/', external: true },
+  },
+  {
+    // Copy from maretinda.com/ph. The image is a screenshot of that homepage taken
+    // 2026-12-07: retake it (1280×720) when the storefront's hero changes.
+    name: 'Maretinda',
+    image: {
+      src: '/home/maretinda-home.jpg',
+      alt: 'The Maretinda marketplace homepage',
+      width: 640,
+      height: 360,
+    },
+    icon: { src: '/home/maretinda-mark.png', alt: 'maretinda icon', width: 38, height: 30 },
+    wordmark: { src: '/home/Purple1.png', alt: 'Maretinda', width: 135, height: 34, className: 'h-8' },
+    tagline: 'Your Complete Philippine Marketplace',
+    description:
+      'A multi-category marketplace for the Philippines. From fresh palengke produce to fashion-forward local brands, shoppers buy from trusted local sellers, all in one place.',
+    features: [
+      'Nationwide delivery, with cash on delivery everywhere',
+      'Pay with GCash, Maya, cards or online banking',
+      'Buyer protection and hassle-free 7-day returns',
+      'Seller tools to list products, manage orders and grow',
+    ],
+    cta: { label: 'Explore Maretinda', href: 'https://maretinda.com/ph', external: true },
+  },
+  {
+    // Copy from zenpos.co, the product's own site.
+    name: 'Zenpos',
+    image: { src: '/home/Frame1000006555.png', alt: 'Zenpos platform', width: 541, height: 392 },
+    icon: { src: '/home/Logo_clean2.png', alt: 'zenpos icon', width: 64, height: 36 },
+    wordmark: { src: '/home/Logo_clean1.png', alt: 'zenpos.co', width: 235, height: 37, className: 'h-9' },
+    tagline: 'Point of Sale for Restaurants & Retail',
+    description:
+      'One reliable, BIR-accredited POS platform to manage sales, inventory, and operations across all your locations, from a single store to a growing enterprise.',
+    features: [
+      'BIR-accredited and made in the Philippines',
+      'QR ordering, kitchen displays and inventory in one system',
+      'Sales, stock and reporting for every branch from one head office',
+      'Setup, staff training and local support included',
+    ],
+    cta: { label: 'Explore Zenpos + Giyapay', href: 'https://www.giyapay.com/pos', external: true },
+  },
+  {
+    // Copy from the BIMS Wrike page (src/app/[locale]/wrike/page.tsx).
+    name: 'Wrike',
+    image: { src: '/home/Frame19.png', alt: 'Wrike platform', width: 610, height: 415 },
+    icon: { src: '/home/Images11.png', alt: 'wrike icon', width: 37, height: 37 },
+    wordmark: { src: '/home/Images2photoroom1.png', alt: 'wrike', width: 147, height: 39, className: 'h-9' },
+    tagline: 'Collaborative Work Management',
+    description:
+      'The platform teams use to plan, run and report on work in one place. As Wrike’s official partner in the Philippines, BIMS handles licensing, rollout and training.',
+    features: [
+      'Gantt charts, templates and custom workflows',
+      'Request forms that route work to the right team',
+      'Live dashboards, reporting and time tracking',
+      '400+ integrations and workflow automation',
+    ],
+    cta: { label: 'Explore Wrike', href: '/wrike' },
+  },
+];
 
 export default function HomePage() {
   return (
@@ -74,22 +163,28 @@ export default function HomePage() {
           {/* Hero text + CTA — pt-28 clears the fixed header (~91px) */}
           <div className="px-8 pt-36 pb-16 text-center flex flex-col items-center gap-10 max-w-7xl mx-auto w-full">
             <h1 className="font-montserrat text-5xl lg:text-6xl font-bold text-primary max-w-3xl leading-tight">
-              Solutions Shaped Around Your Goals
+              <MaskedText play delay={120} text="Solutions Shaped Around Your Goals" />
             </h1>
-            <p className="font-inter text-base text-[#1a1a1a] max-w-2xl leading-[25px]">
+            <p
+              className="rise-in font-inter text-base text-[#1a1a1a] max-w-2xl leading-[25px]"
+              style={{ '--delay': '520ms' } as React.CSSProperties}
+            >
               We build what you actually need. Our experience in design, analytics, operations, and
               technology mean we see your challenges through your eyes, not ours.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4">
+            <div
+              className="rise-in flex flex-wrap items-center justify-center gap-4"
+              style={{ '--delay': '640ms' } as React.CSSProperties}
+            >
               <Link
                 href="/contact"
-                className="flex items-center gap-1.5 bg-primary text-white px-6 py-2.5 rounded-full font-inter text-base leading-[22px] hover:bg-primary-dark transition-colors"
+                className="press flex items-center gap-1.5 bg-primary text-white px-6 py-2.5 rounded-full font-inter text-base leading-[22px] hover:bg-primary-dark"
               >
                 Schedule a Free Consultation
               </Link>
               <Link
                 href="/services"
-                className="flex items-center gap-1.5 bg-white/70 border border-primary text-primary px-6 py-2.5 rounded-full font-inter text-base font-medium hover:bg-white transition-colors"
+                className="press flex items-center gap-1.5 bg-white/70 border border-primary text-primary px-6 py-2.5 rounded-full font-inter text-base font-medium hover:bg-white"
               >
                 View Our Services
                 <ArrowRight color="#055094" />
@@ -97,20 +192,28 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Stats inside the wave */}
+          {/* Stats inside the wave — rise in after the hero copy, then count up */}
           <div className="py-20 flex flex-wrap items-center justify-center gap-16 lg:gap-32">
-            <div className="flex flex-col items-center gap-1">
-              <p className="font-montserrat text-5xl font-bold text-primary">50+</p>
-              <p className="font-inter text-base text-[#1a1a1a] leading-[22px]">Projects Delivered</p>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-              <p className="font-montserrat text-5xl font-bold text-[#1a1a1a]">30+</p>
-              <p className="font-inter text-base text-[#1a1a1a] leading-[22px]">Business Clients</p>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-              <p className="font-montserrat text-5xl font-bold text-[#1a1a1a]">100%</p>
-              <p className="font-inter text-base text-[#1a1a1a] leading-[22px]">Client-Focused Approach</p>
-            </div>
+            {[
+              { value: '50+', label: 'Projects Delivered', accent: true },
+              { value: '30+', label: 'Business Clients', accent: false },
+              { value: '100%', label: 'Client-Focused Approach', accent: false },
+            ].map((stat, i) => (
+              <div
+                key={stat.label}
+                className="rise-in flex flex-col items-center gap-1"
+                style={{ '--delay': `${780 + i * 90}ms` } as React.CSSProperties}
+              >
+                <p
+                  className={`font-montserrat text-5xl font-bold ${
+                    stat.accent ? 'text-primary' : 'text-[#1a1a1a]'
+                  }`}
+                >
+                  <CountUp play value={stat.value} />
+                </p>
+                <p className="font-inter text-base text-[#1a1a1a] leading-[22px]">{stat.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -120,13 +223,12 @@ export default function HomePage() {
       {/* ── Partner Logo Strip ── */}
       <section className="bg-[#F7FAFC] py-8">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-12 lg:gap-24">
+          <Reveal variant="group" className="flex flex-wrap items-center justify-center gap-12 lg:gap-24">
             <GiyapayLogo />
-            <Image src="/home/Purple1.png" alt="Maretinda" width={135} height={34} className="object-contain" />
+            <Image src="/home/Logo_clean1.png" alt="zenpos.co" width={152} height={24} className="object-contain" />
             <Image src="/home/Images2photoroom2.png" alt="Wrike" width={122} height={27} className="object-contain" />
-            <Image src="/home/Purple2.png" alt="Maretinda" width={135} height={34} className="object-contain" />
-            <GiyapayLogo />
-          </div>
+            <Image src="/home/Purple1.png" alt="Maretinda" width={135} height={34} className="object-contain" />
+          </Reveal>
         </div>
       </section>
 
@@ -136,24 +238,29 @@ export default function HomePage() {
         <div className="absolute rounded-full bg-[rgba(0,173,238,0.06)] w-[600px] h-[600px] -right-64 top-20 blur-3xl pointer-events-none" />
 
         <div className="relative max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-12">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <Reveal
+            variant="mask"
+            className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6"
+          >
             <div className="flex flex-col gap-2 max-w-lg">
-              <p className="font-inter text-sm text-black">What we do</p>
-              <h2 className="font-montserrat text-[32px] font-semibold text-black leading-tight">How We Put You First</h2>
-              <p className="font-inter text-base text-black leading-[22px]">
+              <p className="eyebrow font-inter text-sm text-black">What we do</p>
+              <h2 className="font-montserrat text-[32px] font-semibold text-black leading-tight">
+                <MaskedText text="How We Put You First" />
+              </h2>
+              <p className="reveal-after font-inter text-base text-black leading-[22px]">
                 Our client-centric approach ensures every solution is tailored to drive your business forward.
               </p>
             </div>
             <Link
-              href="/about"
-              className="flex items-center gap-1.5 bg-primary text-white px-5 py-2.5 rounded-full font-inter text-base leading-[22px] shadow-control hover:bg-primary-dark transition-colors whitespace-nowrap"
+              href="/about-us"
+              className="reveal-after press flex items-center gap-1.5 bg-primary text-white px-5 py-2.5 rounded-full font-inter text-base leading-[22px] shadow-control hover:bg-primary-dark whitespace-nowrap"
             >
               Read More
               <ArrowRight />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <Reveal variant="group" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { img: '/home/Goal.png', title: 'Your Goals Drive Every Decision', desc: 'We focus on what matters to your business. Just real solutions that move you forward.' },
               { img: '/home/People.png', title: 'Professionalism & Effectiveness', desc: 'We understand your business, speak your language, and stay available when you need us.' },
@@ -170,7 +277,7 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -178,171 +285,115 @@ export default function HomePage() {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-16">
           {/* Section heading */}
-          <div className="flex flex-col items-center gap-4 text-center max-w-2xl mx-auto">
-            <p className="font-inter text-sm text-black">Our PARTNERS</p>
-            <h2 className="font-montserrat text-[32px] font-semibold text-black">Solutions that Drive Business Impact</h2>
-            <p className="font-inter text-base text-black leading-[22px]">
+          <Reveal variant="mask" className="flex flex-col items-center gap-4 text-center max-w-2xl mx-auto">
+            <p className="eyebrow font-inter text-sm text-black">Our PARTNERS</p>
+            <h2 className="font-montserrat text-[32px] font-semibold text-black">
+              <MaskedText text="Solutions that Drive Business Impact" />
+            </h2>
+            <p className="reveal-after font-inter text-base text-black leading-[22px]">
               Proven products and partnerships that help you operate more efficiently and grow faster.
             </p>
-          </div>
+          </Reveal>
 
-          {/* giyapay */}
-          <div className="flex flex-col lg:flex-row items-center gap-16 rounded-2xl overflow-hidden bg-white p-0">
-            <div className="w-full lg:w-1/2">
-              <Image
-                src="/home/Frame1000006632.png"
-                alt="Giyapay platform"
-                width={607}
-                height={342}
-                className="w-full h-auto object-cover rounded-l-2xl"
-              />
-            </div>
-            <div className="flex flex-col gap-8 w-full lg:w-1/2 px-8 py-8 lg:py-0 lg:pr-10">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center justify-center rounded-md bg-white shadow-control w-[69px] h-[69px] border border-gray-100">
-                  <Image src="/home/Rectangle.png" alt="giyapay icon" width={38} height={38} className="rounded object-contain" />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Image src="/home/2021Picture1011.png" alt="giyapay" width={185} height={81} className="object-contain h-16 w-auto" />
-                  <p className="font-inter text-sm text-black">Seamless Payment Processing</p>
-                </div>
-              </div>
-              <div className="flex flex-col gap-6">
-                <p className="font-inter text-base text-black leading-[22px]">
-                  A comprehensive payment solution designed for modern businesses. Accept payments across multiple
-                  channels with enterprise-grade security and real-time reporting.
-                </p>
-                <div className="flex flex-col gap-3">
-                  {featureList.map((f) => (
-                    <div key={f} className="flex items-center gap-2">
-                      <CheckIcon />
-                      <p className="font-inter text-base text-black leading-[22px]">{f}</p>
-                    </div>
-                  ))}
-                </div>
-                <Link
-                  href="https://giyapay.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-primary text-white px-5 py-2.5 rounded-full font-inter text-base leading-[22px] shadow-control hover:bg-primary-dark transition-colors w-fit"
+          {products.map((product, i) => {
+            const tinted = i % 2 === 1;
+            return (
+              <div
+                key={product.name}
+                className={`flex flex-col items-center gap-16 rounded-2xl ${
+                  tinted
+                    ? 'bg-light-blue px-8 py-12 lg:flex-row-reverse lg:overflow-hidden lg:p-0'
+                    : 'overflow-hidden bg-white p-0 lg:flex-row'
+                }`}
+              >
+                {/* White rows run the image flush to the card's left edge. In tinted rows the
+                    image is shorter than the copy, so it sits inset as its own rounded card. */}
+                <Reveal variant="scale" className={`w-full lg:w-1/2 ${tinted ? 'lg:py-12 lg:pr-10' : ''}`}>
+                  <Image
+                    src={product.image.src}
+                    alt={product.image.alt}
+                    width={product.image.width}
+                    height={product.image.height}
+                    className={`h-auto w-full object-cover ${
+                      tinted ? 'rounded-xl shadow-card' : 'rounded-l-2xl'
+                    }`}
+                  />
+                </Reveal>
+                <Reveal
+                  variant="group"
+                  delay={120}
+                  className={`flex w-full flex-col gap-8 lg:w-1/2 ${
+                    tinted ? 'lg:px-10 lg:py-12' : 'px-8 py-8 lg:py-0 lg:pr-10'
+                  }`}
                 >
-                  Explore Giyapay
-                  <ArrowRight />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* zenpos.co */}
-          <div className="flex flex-col lg:flex-row-reverse items-center gap-16 rounded-2xl bg-light-blue px-8 py-12 lg:p-0 lg:overflow-hidden">
-            <div className="w-full lg:w-1/2">
-              <Image
-                src="/home/Frame1000006555.png"
-                alt="Zenpos platform"
-                width={541}
-                height={392}
-                className="w-full h-auto object-cover rounded-r-2xl"
-              />
-            </div>
-            <div className="flex flex-col gap-8 w-full lg:w-1/2 lg:px-10 lg:py-12">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center justify-center rounded-md bg-white shadow-control w-[69px] h-[69px]">
-                  <Image src="/home/Logo_clean2.png" alt="zenpos icon" width={64} height={36} className="object-contain" />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Image src="/home/Logo_clean1.png" alt="zenpos.co" width={235} height={37} className="object-contain h-9 w-auto" />
-                  <p className="font-inter text-sm text-black">Seamless Payment Processing</p>
-                </div>
-              </div>
-              <div className="flex flex-col gap-6">
-                <p className="font-inter text-base text-black leading-[22px]">
-                  A comprehensive payment solution designed for modern businesses. Accept payments across multiple
-                  channels with enterprise-grade security and real-time reporting.
-                </p>
-                <div className="flex flex-col gap-3">
-                  {featureList.map((f) => (
-                    <div key={f} className="flex items-center gap-2">
-                      <CheckIcon />
-                      <p className="font-inter text-base text-black leading-[22px]">{f}</p>
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-[69px] w-[69px] shrink-0 items-center justify-center rounded-md border border-gray-100 bg-white shadow-control">
+                      <Image
+                        src={product.icon.src}
+                        alt={product.icon.alt}
+                        width={product.icon.width}
+                        height={product.icon.height}
+                        className="rounded object-contain"
+                      />
                     </div>
-                  ))}
-                </div>
-                <Link
-                  href="https://www.giyapay.com/pos"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-primary text-white px-5 py-2.5 rounded-full font-inter text-base leading-[22px] shadow-control hover:bg-primary-dark transition-colors w-fit"
-                >
-                  Explore Senpos + Giyapay
-                  <ArrowRight />
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* wrike */}
-          <div className="flex flex-col lg:flex-row items-center gap-16 rounded-2xl overflow-hidden bg-white p-0">
-            <div className="w-full lg:w-1/2">
-              <Image
-                src="/home/Frame19.png"
-                alt="Wrike platform"
-                width={610}
-                height={415}
-                className="w-full h-auto object-cover rounded-l-2xl"
-              />
-            </div>
-            <div className="flex flex-col gap-8 w-full lg:w-1/2 px-8 py-8 lg:py-0 lg:pr-10">
-              <div className="flex items-center gap-4">
-                <div className="flex items-center justify-center rounded-md bg-white shadow-control w-[69px] h-[69px] border border-gray-100">
-                  <Image src="/home/Images11.png" alt="wrike icon" width={37} height={37} className="object-contain" />
-                </div>
-                <div className="flex flex-col gap-2">
-                  <Image src="/home/Images2photoroom1.png" alt="wrike" width={147} height={39} className="object-contain h-9 w-auto" />
-                  <p className="font-inter text-sm text-black">Seamless Payment Processing</p>
-                </div>
-              </div>
-              <div className="flex flex-col gap-6">
-                <p className="font-inter text-base text-black leading-[22px]">
-                  A comprehensive payment solution designed for modern businesses. Accept payments across multiple
-                  channels with enterprise-grade security and real-time reporting.
-                </p>
-                <div className="flex flex-col gap-3">
-                  {featureList.map((f) => (
-                    <div key={f} className="flex items-center gap-2">
-                      <CheckIcon />
-                      <p className="font-inter text-base text-black leading-[22px]">{f}</p>
+                    <div className="flex flex-col gap-2">
+                      <Image
+                        src={product.wordmark.src}
+                        alt={product.wordmark.alt}
+                        width={product.wordmark.width}
+                        height={product.wordmark.height}
+                        className={`w-auto object-contain object-left ${product.wordmark.className}`}
+                      />
+                      <p className="font-inter text-sm text-black">{product.tagline}</p>
                     </div>
-                  ))}
-                </div>
-                <Link
-                  href="/wrike"
-                  className="inline-flex items-center gap-1.5 bg-primary text-white px-5 py-2.5 rounded-full font-inter text-base leading-[22px] shadow-control hover:bg-primary-dark transition-colors w-fit"
-                >
-                  Explore Wrike
-                  <ArrowRight />
-                </Link>
+                  </div>
+                  <div className="flex flex-col gap-6">
+                    <p className="font-inter text-base text-black leading-[22px]">{product.description}</p>
+                    <div className="flex flex-col gap-3">
+                      {product.features.map(feature => (
+                        <div key={feature} className="flex items-start gap-2">
+                          <span className="mt-[3px] shrink-0">
+                            <CheckIcon />
+                          </span>
+                          <p className="font-inter text-base text-black leading-[22px]">{feature}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <Link
+                      href={product.cta.href}
+                      {...(product.cta.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      className="press inline-flex items-center gap-1.5 bg-primary text-white px-5 py-2.5 rounded-full font-inter text-base leading-[22px] shadow-control hover:bg-primary-dark w-fit"
+                    >
+                      {product.cta.label}
+                      <ArrowRight />
+                    </Link>
+                  </div>
+                </Reveal>
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </section>
 
       {/* ── Services ── */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col gap-12">
-          <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6">
+          <Reveal
+            variant="mask"
+            className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6"
+          >
             <div className="flex flex-col gap-2">
-              <p className="font-inter text-sm text-black">Our Services</p>
+              <p className="eyebrow font-inter text-sm text-black">Our Services</p>
               <h2 className="font-montserrat text-[32px] font-semibold text-black leading-tight max-w-md">
-                Services Designed Around Your Needs
+                <MaskedText text="Services Designed Around Your Needs" />
               </h2>
             </div>
-            <p className="font-inter text-base text-black leading-[22px] max-w-md text-justify">
+            <p className="reveal-after font-inter text-base text-black leading-[22px] max-w-md text-justify">
               Comprehensive technology services that address every aspect of your digital journey.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Reveal variant="group" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { img: '/home/Gear.png', title: 'Digital Transformation Strategies', desc: 'We assist businesses in navigating their digital transformation journey.' },
               { img: '/home/Programming.png', title: 'Website Development and Design', desc: 'We create visually appealing and functional websites that reflect your brand identity.' },
@@ -361,22 +412,22 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
-          </div>
+          </Reveal>
 
-          <div className="flex justify-center">
+          <Reveal className="flex justify-center">
             <Link
               href="/services"
-              className="flex items-center gap-1.5 border-[1.5px] border-primary text-primary px-5 py-2.5 rounded-full font-inter text-base font-medium hover:bg-primary/5 transition-colors"
+              className="press flex items-center gap-1.5 border-[1.5px] border-primary text-primary px-5 py-2.5 rounded-full font-inter text-base font-medium hover:bg-primary/5"
             >
               View All Services
               <ArrowRight color="#055094" />
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ── Testimonials ── */}
-      {SHOW_TESTIMONIALS && (
+      {testimonials.length > 0 && (
       <section
         className="relative py-20 overflow-hidden bg-light-blue rounded-[48px]"
         style={{ width: '100vw', marginLeft: 'calc(50% - 50vw)' }}
@@ -385,64 +436,19 @@ export default function HomePage() {
         <div className="absolute rounded-full bg-[rgba(0,173,238,0.06)] w-[600px] h-[600px] -left-64 bottom-0 blur-3xl pointer-events-none" />
 
         <div className="relative max-w-2xl mx-auto px-6 lg:px-8 flex flex-col items-center gap-16">
-          <div className="flex flex-col items-center gap-2 text-center">
-            <p className="font-inter text-sm text-black">Testimonials</p>
-            <h2 className="font-montserrat text-[32px] font-semibold text-black">What Our Clients Say</h2>
-            <p className="font-inter text-base text-black leading-[22px]">
+          <Reveal variant="mask" className="flex flex-col items-center gap-2 text-center">
+            <p className="eyebrow font-inter text-sm text-black">Testimonials</p>
+            <h2 className="font-montserrat text-[32px] font-semibold text-black">
+              <MaskedText text="What Our Clients Say" />
+            </h2>
+            <p className="reveal-after font-inter text-base text-black leading-[22px]">
               {"Don't just take our word for it—hear from businesses we've helped transform."}
             </p>
-          </div>
+          </Reveal>
 
-          <div className="flex items-center gap-12 w-full">
-            {/* Prev arrow */}
-            <button
-              className="flex items-center justify-center rounded-md bg-white shadow-control w-[69px] h-[69px] shrink-0"
-              aria-label="Previous testimonial"
-            >
-              <svg width="26" height="19" viewBox="0 0 26 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 9.5H25" stroke="#055094" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M9 1L1 9.5L9 18" stroke="#055094" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-
-            <div className="flex flex-col items-center gap-12 flex-1">
-              {/* Quote mark */}
-              <div className="w-[108px] h-[108px] relative">
-                <svg width="79" height="66" viewBox="0 0 79 66" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" clipRule="evenodd" d="M28.5277 0.589195C11.5839 11.4707 2.17083 24.136 0.28855 38.5848C-2.64174 61.0783 17.4737 72.0882 27.666 62.1958C37.8582 52.3035 31.7486 39.7474 24.3684 36.3152C16.9881 32.8828 12.4749 34.0783 13.2621 29.4916C14.0494 24.9052 24.5493 12.1887 33.7738 6.26646C34.3858 5.74604 34.6187 4.73624 34.0294 3.97011C33.6417 3.46634 32.8815 2.47825 31.7486 1.00578C30.7579 -0.281826 29.8089 -0.23363 28.5277 0.589195Z" fill="#055094" />
-                  <path fillRule="evenodd" clipRule="evenodd" d="M63.5276 0.589195C46.584 11.4707 37.1709 24.136 35.2885 38.5848C32.3584 61.0783 52.4738 72.0882 62.6661 62.1958C72.8584 52.3035 66.7487 39.7474 59.3685 36.3152C51.9883 32.8828 47.4748 34.0783 48.2623 29.4916C49.0495 24.9052 59.5494 12.1887 68.7739 6.26646C69.3859 5.74604 69.6188 4.73624 69.0293 3.97011C68.6419 3.46634 67.8816 2.47825 66.7487 1.00578C65.758 -0.281826 64.809 -0.23363 63.5276 0.589195Z" fill="#055094" />
-                </svg>
-              </div>
-              <p className="font-inter text-base text-black leading-[22px] text-center">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-                industry&apos;s standard dummy text ever since the 1500s
-              </p>
-              <div className="flex flex-col items-center gap-3">
-                <Image
-                  src="/home/Ellipse1.png"
-                  alt="Steffi Kyle Nolido"
-                  width={81}
-                  height={81}
-                  className="rounded-full object-cover"
-                />
-                <div className="flex flex-col items-center gap-0.5">
-                  <p className="font-inter text-xl font-bold text-black text-center">Steffi Kyle Nolido</p>
-                  <p className="font-inter text-base text-black leading-[22px] text-center">Marketing Manager</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Next arrow */}
-            <button
-              className="flex items-center justify-center rounded-md bg-white shadow-control w-[69px] h-[69px] shrink-0"
-              aria-label="Next testimonial"
-            >
-              <svg width="26" height="19" viewBox="0 0 26 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M25 9.5H1" stroke="#055094" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M17 1L25 9.5L17 18" stroke="#055094" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-          </div>
+          <Reveal className="w-full">
+            <TestimonialCarousel />
+          </Reveal>
         </div>
       </section>
       )}

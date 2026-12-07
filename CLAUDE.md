@@ -133,6 +133,33 @@ imposing a single approach.
 - [components/features/language-selector/](src/components/features/language-selector/) — starter
   component, currently not mounted anywhere in the new layout.
 
+## Motion
+
+Every page animates in the style of the Maretinda store (`maretinda.com/ph`), ported from its
+`components/motion` + `app/motion.css`. No animation library: CSS in
+[src/app/motion.css](src/app/motion.css) plus small components in
+[components/shared/motion/](src/components/shared/motion/). New pages should use the same pieces:
+
+| Where | Use |
+| --- | --- |
+| Hero `h1` | `<MaskedText play delay={120} text=… />` inside the heading: words rise on load |
+| Hero copy, buttons | `className="rise-in"` + `style={{ '--delay': '560ms' }}`, staggered after the title |
+| Section heading block | `<Reveal variant="mask">`, with `.eyebrow` on the label, `<MaskedText>` in the `h2`, `.reveal-after` on copy/buttons |
+| Card grids, footer columns | `<Reveal variant="group">`: its **direct children** rise one after another |
+| Single blocks | `<Reveal>` (rises) · `variant="scale"` for images |
+| Stats | `<CountUp value="50+" />` (`play` only where a `rise-in` hides it at load) |
+| Buttons | `.press` (lift on hover, squeeze on click) and `.arrow` on the chevron |
+
+`Reveal` leaves anything visible at load alone, so the server-rendered page is readable without JS,
+and everything is off under `prefers-reduced-motion`. [template.tsx](src/app/[locale]/template.tsx)
+slides in every page after the first.
+
+- **Never `variant="scale"` around a Lottie player** (e.g. the CTA card): dotlottie sizes its canvas
+  from `getBoundingClientRect()`, which includes the transform, and won't re-measure when it ends.
+- Load animations use `animation-fill-mode: backwards`, not `both` — a filled end state keeps
+  holding `transform` and kills the element's own hover lift.
+- Reveal transitions hang off `[data-reveal='shown']` only, so hiding is instant.
+
 ## Services
 
 [src/lib/services.ts](src/lib/services.ts) is the single source of truth for the 12 services —

@@ -22,10 +22,10 @@ export const ArticleTile = ({ article, className }: ArticleTileProps) => {
   const inspectorProps = useContentfulInspectorMode({ entryId: article.sys.id });
 
   return (
-    <Link className="flex flex-col" href={`/${slug}`}>
+    <Link className="group flex flex-col outline-none" href={`/${slug}`}>
       <div
         className={twMerge(
-          'flex flex-1 flex-col overflow-hidden rounded-2xl border border-gray300 shadow-lg',
+          'flex flex-1 flex-col overflow-hidden rounded-xl bg-white shadow-card transition-transform duration-200 group-hover:-translate-y-1 group-focus-visible:ring-2 group-focus-visible:ring-primary',
           className,
         )}
       >
@@ -39,7 +39,10 @@ export const ArticleTile = ({ article, className }: ArticleTileProps) => {
         )}
         <div className="flex flex-1 flex-col py-3 px-4 md:px-5 md:py-4 lg:px-7 lg:py-5">
           {title && (
-            <p className="h3 mb-2 text-gray800 md:mb-3" {...inspectorProps({ fieldId: 'title' })}>
+            <p
+              className="mb-2 font-montserrat text-lg font-semibold leading-snug text-text transition-colors group-hover:text-primary md:mb-3 md:text-xl"
+              {...inspectorProps({ fieldId: 'title' })}
+            >
               {title}
             </p>
           )}
@@ -47,7 +50,7 @@ export const ArticleTile = ({ article, className }: ArticleTileProps) => {
           <div className="mt-auto flex items-center">
             <ArticleAuthor article={article} />
             <div
-              className={twMerge('ml-auto pl-2 text-xs text-gray600')}
+              className="ml-auto pl-2 font-inter text-xs text-[#737778]"
               {...inspectorProps({ fieldId: 'publishedDate' })}
             >
               <FormatDate date={publishedDate} />

@@ -178,7 +178,7 @@ export const ContactForm = () => {
       <div className="flex justify-start md:justify-end">
         <button
           type="submit"
-          className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-6 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+          className="press flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-6 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
         >
           Send Message
         </button>

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
+import { Reveal } from '@src/components/shared/motion';
 import { jobLocations, jobs, type Job } from '@src/lib/careers';
 
 const fieldBase =
@@ -105,7 +106,7 @@ const JobCard = ({ job }: { job: Job }) => (
       </div>
       <Link
         href={`/careers/${job.slug}`}
-        className="flex h-10 shrink-0 items-center justify-center rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+        className="press flex h-10 shrink-0 items-center justify-center rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
       >
         View role
       </Link>
@@ -115,7 +116,7 @@ const JobCard = ({ job }: { job: Job }) => (
 
 /** Shown when nothing is posted at all — distinct from "your filters matched nothing". */
 const NoOpenings = () => (
-  <div className="mt-10 flex flex-col items-center gap-4 rounded-xl bg-white px-6 py-16 text-center shadow-card lg:mt-12">
+  <Reveal className="mt-10 flex flex-col items-center gap-4 rounded-xl bg-white px-6 py-16 text-center shadow-card lg:mt-12">
     <h3 className="font-montserrat text-xl font-semibold text-text lg:text-2xl">
       No open positions right now
     </h3>
@@ -125,11 +126,11 @@ const NoOpenings = () => (
     </p>
     <Link
       href="/contact"
-      className="mt-2 flex h-10 items-center justify-center rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+      className="press mt-2 flex h-10 items-center justify-center rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
     >
       Get in touch
     </Link>
-  </div>
+  </Reveal>
 );
 
 export const JobBrowser = () => {
@@ -155,7 +156,10 @@ export const JobBrowser = () => {
   return (
     <>
       {/* ── Filters ── */}
-      <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-[302px_302px_1fr] lg:gap-8">
+      <Reveal
+        variant="group"
+        className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-[302px_302px_1fr] lg:gap-8"
+      >
         <div className="flex flex-col gap-3">
           <label htmlFor="department" className="font-inter text-sm font-medium text-black/40">
             Department
@@ -210,15 +214,15 @@ export const JobBrowser = () => {
             <SearchIcon />
           </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* ── Job grid ── */}
       {visible.length > 0 ? (
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        <Reveal variant="group" className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {visible.map(job => (
             <JobCard key={job.slug} job={job} />
           ))}
-        </div>
+        </Reveal>
       ) : (
         <p className="mt-12 rounded-xl bg-white p-10 text-center font-inter text-base text-black shadow-card">
           No open positions match those filters right now.

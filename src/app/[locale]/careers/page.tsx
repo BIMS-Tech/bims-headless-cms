@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { JobBrowser } from './JobBrowser';
 
 import { IconChevronRight, IconTarget } from '@src/components/shared/icons/FigmaIcons';
+import { MaskedText, Reveal } from '@src/components/shared/motion';
 
 /**
  * Page copy, kept in one place so it can be lifted into Contentful later without
@@ -71,34 +72,38 @@ export default function CareersPage() {
         />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 pb-20 pt-32 text-center sm:pt-36 lg:gap-8 lg:px-8 lg:pb-28 lg:pt-40">
           <h1 className="max-w-[835px] font-montserrat text-[32px] font-bold leading-[1.15] text-black sm:text-5xl lg:text-[64px]">
-            {content.hero.title}
+            <MaskedText play delay={120} text={content.hero.title} />
           </h1>
-          <p className="max-w-[835px] font-inter text-base leading-[22px] text-black">
+          <p
+            className="rise-in max-w-[835px] font-inter text-base leading-[22px] text-black"
+            style={{ '--delay': '480ms' } as React.CSSProperties}
+          >
             {content.hero.body}
           </p>
           <Link
             href="#open-positions"
-            className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+            className="rise-in press flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
+            style={{ '--delay': '600ms' } as React.CSSProperties}
           >
             {content.hero.cta}
-            <IconChevronRight className="h-[15px] w-[10px]" />
+            <IconChevronRight className="arrow h-[15px] w-[10px]" />
           </Link>
         </div>
       </section>
 
       {/* ── Why Work With Us ── */}
       <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-        <div className="mx-auto flex max-w-[764px] flex-col items-center gap-4 text-center">
-          <p className="font-inter text-sm uppercase text-black">{content.why.eyebrow}</p>
+        <Reveal variant="mask" className="mx-auto flex max-w-[764px] flex-col items-center gap-4 text-center">
+          <p className="eyebrow font-inter text-sm uppercase text-black">{content.why.eyebrow}</p>
           <h2 className="font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-            {content.why.title}
+            <MaskedText text={content.why.title} />
           </h2>
-          <p className="max-w-[652px] font-inter text-base leading-[22px] text-black">
+          <p className="reveal-after max-w-[652px] font-inter text-base leading-[22px] text-black">
             {content.why.body}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        <Reveal variant="group" className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {content.why.cards.map(card => (
             <div
               key={card.title}
@@ -113,7 +118,7 @@ export default function CareersPage() {
               </div>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       {/* ── Open positions — full-bleed tinted band, per Rectangle 26 ── */}
@@ -123,19 +128,22 @@ export default function CareersPage() {
         style={{ marginLeft: 'calc(50% - 50vw)' }}
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <Reveal
+            variant="mask"
+            className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
+          >
             <div className="flex flex-col gap-2">
-              <p className="font-inter text-sm uppercase text-black">
+              <p className="eyebrow font-inter text-sm uppercase text-black">
                 {content.openings.eyebrow}
               </p>
               <h2 className="max-w-[251px] font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-                {content.openings.title}
+                <MaskedText text={content.openings.title} />
               </h2>
             </div>
-            <p className="max-w-[380px] font-inter text-base leading-[22px] text-black">
+            <p className="reveal-after max-w-[380px] font-inter text-base leading-[22px] text-black">
               {content.openings.body}
             </p>
-          </div>
+          </Reveal>
 
           <JobBrowser />
         </div>

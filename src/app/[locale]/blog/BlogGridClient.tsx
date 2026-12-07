@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { ArticleTileGrid } from '@src/components/features/article';
+import { Reveal } from '@src/components/shared/motion';
 import { PageBlogPostFieldsFragment } from '@src/lib/__generated/sdk';
 
 const categories = ['All', 'Tech Skills', 'Fintech', 'Technology', 'Professional Services'];
@@ -15,37 +16,44 @@ export function BlogGridClient({ posts }: BlogGridClientProps) {
 
   return (
     <>
-      {/* Filter tabs */}
+      {/* Filter pills — same treatment as the Services page filters */}
       <div
-        className="flex flex-wrap items-center gap-1 mb-8 p-1 rounded-full"
-        style={{ border: '1px solid #e5e7eb', display: 'inline-flex' }}
+        className="-mx-6 mb-8 flex gap-4 overflow-x-auto px-6 pb-2 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+        role="group"
+        aria-label="Filter posts by category"
       >
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setActiveCategory(cat)}
-            className="px-4 py-2 rounded-full text-sm font-medium transition-colors"
-            style={
-              activeCategory === cat
-                ? { backgroundColor: '#111827', color: '#ffffff' }
-                : { backgroundColor: 'transparent', color: '#6b7280' }
-            }
-          >
-            {cat}
-          </button>
-        ))}
+        {categories.map(cat => {
+          const isActive = activeCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCategory(cat)}
+              aria-pressed={isActive}
+              className={`flex h-10 shrink-0 items-center justify-center rounded-full border-[1.5px] px-[21.5px] font-inter text-base font-medium transition-colors ${
+                isActive
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-[#737778] text-[#737778] hover:border-primary hover:text-primary'
+              }`}
+            >
+              {cat}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Posts grid */}
-      <ArticleTileGrid articles={posts} className="md:grid-cols-3 mb-10" />
+      {/* Posts grid — ArticleTileGrid owns its grid element, so it rises in as one block */}
+      <Reveal>
+        <ArticleTileGrid articles={posts} className="md:grid-cols-3 mb-10" />
+      </Reveal>
 
       {/* Load more */}
       <div className="flex justify-center mt-10">
         <button
-          className="text-sm font-semibold px-7 py-2.5 rounded-full transition-colors"
-          style={{ border: '1px solid #111827', color: '#111827', backgroundColor: 'transparent' }}
+          type="button"
+          className="press flex items-center gap-1.5 rounded-full border-[1.5px] border-primary px-5 py-2.5 font-inter text-base font-medium text-primary hover:bg-primary/5"
         >
-          Load More Articles →
+          Load More Articles
         </button>
       </div>
     </>
