@@ -60,6 +60,8 @@ interface Product {
   description: string;
   features: string[];
   cta: { label: string; href: string; external?: boolean };
+  /** A partner company's product rather than a BIMS one: shows a "Partner" badge. */
+  partner?: boolean;
 }
 
 /**
@@ -108,14 +110,16 @@ const products: Product[] = [
     cta: { label: 'Explore Maretinda', href: 'https://maretinda.com/ph', external: true },
   },
   {
-    // Copy from zenpos.co, the product's own site.
+    // Zenpos is a partner's product, not a BIMS one: present it as a partnership.
+    // Product facts are from zenpos.co, its own site.
     name: 'Zenpos',
+    partner: true,
     image: { src: '/home/Frame1000006555.png', alt: 'Zenpos platform', width: 541, height: 392 },
     icon: { src: '/home/Logo_clean2.png', alt: 'zenpos icon', width: 64, height: 36 },
     wordmark: { src: '/home/Logo_clean1.png', alt: 'zenpos.co', width: 235, height: 37, className: 'h-9' },
-    tagline: 'Point of Sale for Restaurants & Retail',
+    tagline: 'Our POS partner for restaurants & retail',
     description:
-      'One reliable, BIR-accredited POS platform to manage sales, inventory, and operations across all your locations, from a single store to a growing enterprise.',
+      'BIMS partners with zenpos.co, a BIR-accredited POS platform for managing sales, inventory, and operations across every location, from a single store to a growing enterprise.',
     features: [
       'BIR-accredited and made in the Philippines',
       'QR ordering, kitchen displays and inventory in one system',
@@ -225,7 +229,6 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <Reveal variant="group" className="flex flex-wrap items-center justify-center gap-12 lg:gap-24">
             <GiyapayLogo />
-            <Image src="/home/Logo_clean1.png" alt="zenpos.co" width={152} height={24} className="object-contain" />
             <Image src="/home/Images2photoroom2.png" alt="Wrike" width={122} height={27} className="object-contain" />
             <Image src="/home/Purple1.png" alt="Maretinda" width={135} height={34} className="object-contain" />
           </Reveal>
@@ -337,13 +340,20 @@ export default function HomePage() {
                       />
                     </div>
                     <div className="flex flex-col gap-2">
-                      <Image
-                        src={product.wordmark.src}
-                        alt={product.wordmark.alt}
-                        width={product.wordmark.width}
-                        height={product.wordmark.height}
-                        className={`w-auto object-contain object-left ${product.wordmark.className}`}
-                      />
+                      <div className="flex flex-wrap items-center gap-3">
+                        <Image
+                          src={product.wordmark.src}
+                          alt={product.wordmark.alt}
+                          width={product.wordmark.width}
+                          height={product.wordmark.height}
+                          className={`w-auto object-contain object-left ${product.wordmark.className}`}
+                        />
+                        {product.partner && (
+                          <span className="rounded-full bg-light-blue px-3 py-1 font-inter text-xs font-medium text-primary">
+                            Partner
+                          </span>
+                        )}
+                      </div>
                       <p className="font-inter text-sm text-black">{product.tagline}</p>
                     </div>
                   </div>
