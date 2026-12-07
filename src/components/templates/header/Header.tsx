@@ -2,10 +2,26 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Container } from '@src/components/shared/container';
 import React, { useEffect, useRef, useState } from 'react';
 
+import { locales } from '@src/i18n/config';
 import { serviceGroups as servicesDropdown } from '@src/lib/services';
+
+const navLinkBase = 'font-inter text-base whitespace-nowrap transition-colors';
+const navLinkIdle = 'font-medium text-black hover:text-primary';
+const navLinkActive = 'font-semibold text-primary';
+
+/** The path without its locale prefix: `/de-DE/blog` → `/blog`. The default locale has none. */
+const stripLocale = (path: string) => {
+  const [, first, ...rest] = path.split('/');
+  return locales.includes(first) ? `/${rest.join('/')}` : path;
+};
+
+/** Home only on `/`; a section on its own page and everything under it (`/services/x`). */
+const isActivePath = (path: string, href: string) =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
 
 const mobileLinks = [
   { label: 'Home', href: '/' },
@@ -20,6 +36,14 @@ export const Header = () => {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const path = stripLocale(usePathname() ?? '/');
+  const linkState = (href: string) => {
+    const active = isActivePath(path, href);
+    return {
+      className: active ? navLinkActive : navLinkIdle,
+      'aria-current': active ? ('page' as const) : undefined,
+    };
+  };
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
@@ -61,7 +85,8 @@ export const Header = () => {
         <div className="hidden lg:flex items-center gap-11 rounded-[20px] border border-background bg-white px-8 h-[59px] shadow-control">
           <Link
             href="/"
-            className="font-inter text-base font-semibold text-primary whitespace-nowrap hover:opacity-80 transition-opacity"
+            aria-current={linkState('/')['aria-current']}
+            className={`${navLinkBase} ${linkState('/').className}`}
           >
             Home
           </Link>
@@ -77,8 +102,9 @@ export const Header = () => {
             <Link
               href="/services"
               aria-expanded={servicesOpen}
+              aria-current={linkState('/services')['aria-current']}
               onFocus={openServices}
-              className="flex items-center gap-1 font-inter text-base font-medium text-black whitespace-nowrap cursor-pointer hover:text-primary transition-colors"
+              className={`flex items-center gap-1 cursor-pointer ${navLinkBase} ${linkState('/services').className}`}
             >
               Services
               <svg
@@ -178,13 +204,15 @@ export const Header = () => {
 
           <Link
             href="/blog"
-            className="font-inter text-base font-medium text-black whitespace-nowrap hover:text-primary transition-colors"
+            aria-current={linkState('/blog')['aria-current']}
+            className={`${navLinkBase} ${linkState('/blog').className}`}
           >
             Blog
           </Link>
           <Link
             href="/about-us"
-            className="font-inter text-base font-medium text-black whitespace-nowrap hover:text-primary transition-colors"
+            aria-current={linkState('/about-us')['aria-current']}
+            className={`${navLinkBase} ${linkState('/about-us').className}`}
           >
             About Us
           </Link>
@@ -240,7 +268,8 @@ export const Header = () => {
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="border-b border-background py-4 font-inter text-base font-medium text-black last:border-b-0 hover:text-primary transition-colors"
+              aria-current={linkState(link.href)['aria-current']}
+              className={`border-b border-background py-4 last:border-b-0 ${navLinkBase} ${linkState(link.href).className}`}
             >
               {link.label}
             </Link>

@@ -3,6 +3,8 @@
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
+import { MaskedText, Reveal } from '@src/components/shared/motion';
+
 const DotLottieReact = dynamic(
   () => import('@lottiefiles/dotlottie-react').then(m => m.DotLottieReact),
   { ssr: false }
@@ -15,7 +17,9 @@ export const CtaSection = () => {
   return (
     <div className="bg-white pt-12">
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10" style={{ marginBottom: '-80px' }}>
-        <div
+        {/* Rises in, never scales: the Lottie canvas inside measures itself with
+            getBoundingClientRect(), so a scale transform would leave it the wrong size. */}
+        <Reveal
           className="relative rounded-2xl px-10 py-20 text-center text-white overflow-hidden"
           style={{
             background: 'linear-gradient(135deg, #0b2545 0%, #0e3460 35%, #0f5a50 70%, #137a60 100%)',
@@ -42,12 +46,12 @@ export const CtaSection = () => {
           </div>
 
           {/* Content */}
-          <div className="relative z-10">
+          <Reveal variant="mask" delay={120} className="relative z-10">
             <h2 className="text-4xl md:text-5xl font-bold mb-5 leading-tight">
-              Ready to Get Started?
+              <MaskedText text="Ready to Get Started?" />
             </h2>
             <p
-              className="text-base md:text-lg max-w-2xl mx-auto mb-10"
+              className="reveal-after text-base md:text-lg max-w-2xl mx-auto mb-10"
               style={{ color: 'rgba(255,255,255,0.82)' }}
             >
               Let&apos;s discuss how we can turn your business challenges into opportunities. Our team is
@@ -55,13 +59,13 @@ export const CtaSection = () => {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 border border-white text-white px-8 py-3 rounded-full text-base font-medium transition-all duration-200 hover:bg-white hover:text-gray-900"
+              className="reveal-after press inline-flex items-center gap-2 border border-white text-white px-8 py-3 rounded-full text-base font-medium hover:bg-white hover:text-gray-900"
             >
               Schedule a Free Consultation
-              <span className="text-lg leading-none">›</span>
+              <span className="arrow text-lg leading-none">›</span>
             </Link>
-          </div>
-        </div>
+          </Reveal>
+        </Reveal>
       </div>
     </div>
   );

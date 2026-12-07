@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import { IconChevronRight, IconTarget } from '@src/components/shared/icons/FigmaIcons';
+import { CountUp, MaskedText, Reveal } from '@src/components/shared/motion';
 
 /**
  * Page copy, kept in one place so it can be lifted into Contentful later without
@@ -73,6 +74,9 @@ export const metadata: Metadata = {
   description: content.about.body,
 };
 
+/** How many words of the hero title stay black before the accent colour starts. */
+const heroLeadWords = content.hero.titleLead.trim().split(/\s+/).length;
+
 export default function AboutUsPage() {
   return (
     <>
@@ -81,18 +85,26 @@ export default function AboutUsPage() {
         className="relative isolate w-screen overflow-hidden"
         style={{ marginLeft: 'calc(50% - 50vw)' }}
       >
-        <Image src="/about/hero.png" alt="" fill priority sizes="100vw" className="-z-10 object-cover" />
+        <Image src="/about/hero.png" alt="" fill priority sizes="100vw" className="image-settle -z-10 object-cover" />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 pb-24 pt-32 text-center sm:pt-36 lg:gap-8 lg:px-8 lg:pb-40 lg:pt-40">
           <h1 className="max-w-[918px] font-montserrat text-[32px] font-bold leading-[1.15] text-black sm:text-5xl lg:text-[64px]">
-            {content.hero.titleLead}
-            <span className="text-primary">{content.hero.titleAccent}</span>
+            <MaskedText
+              play
+              delay={120}
+              text={`${content.hero.titleLead}${content.hero.titleAccent}`}
+              wordClassName={(_, i) => (i >= heroLeadWords ? 'text-primary' : undefined)}
+            />
           </h1>
-          <p className="max-w-[683px] font-inter text-base leading-[22px] text-black">
+          <p
+            className="rise-in max-w-[683px] font-inter text-base leading-[22px] text-black"
+            style={{ '--delay': '560ms' } as React.CSSProperties}
+          >
             {content.hero.body}
           </p>
           <Link
             href="/contact"
-            className="flex h-10 items-center justify-center rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+            className="rise-in press flex h-10 items-center justify-center rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
+            style={{ '--delay': '680ms' } as React.CSSProperties}
           >
             {content.hero.cta}
           </Link>
@@ -101,7 +113,10 @@ export default function AboutUsPage() {
 
       {/* ── Stats · photo · About Us ── */}
       <section className="mx-auto mt-16 max-w-7xl px-6 lg:mt-24 lg:px-8">
-        <div className="flex flex-col items-center justify-center gap-10 lg:flex-row lg:gap-12">
+        <Reveal
+          variant="group"
+          className="flex flex-col items-center justify-center gap-10 lg:flex-row lg:gap-12"
+        >
           {/* Stats — a row on small screens, a column beside the photo on desktop */}
           <div className="order-3 flex w-full flex-row items-center justify-around gap-6 text-center sm:gap-10 lg:order-1 lg:w-auto lg:flex-col lg:gap-16">
             {content.stats.map(stat => (
@@ -111,7 +126,7 @@ export default function AboutUsPage() {
                     stat.accent ? 'text-primary' : 'text-black'
                   }`}
                 >
-                  {stat.value}
+                  <CountUp value={stat.value} />
                 </p>
                 <p className="font-inter text-sm leading-[22px] text-black lg:text-base">
                   {stat.label}
@@ -137,13 +152,13 @@ export default function AboutUsPage() {
             <p className="font-inter text-base leading-[22px] text-black">{content.about.body}</p>
             <Link
               href="/services"
-              className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+              className="press flex h-10 items-center justify-center gap-1.5 rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
             >
               {content.about.cta}
-              <IconChevronRight className="h-[15px] w-[10px]" />
+              <IconChevronRight className="arrow h-[15px] w-[10px]" />
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── How We Help Your Business — full-bleed gradient band ── */}
@@ -154,15 +169,18 @@ export default function AboutUsPage() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           {/* `[&_p]:text-white` is required: globals.css sets `p { @apply text-gray600 }` in the
               base layer, and that element selector beats a colour inherited from this container. */}
-          <div className="mx-auto flex max-w-[673px] flex-col items-center gap-4 text-center [&_p]:text-white">
-            <p className="font-inter text-sm uppercase">{content.help.eyebrow}</p>
+          <Reveal
+            variant="mask"
+            className="mx-auto flex max-w-[673px] flex-col items-center gap-4 text-center [&_p]:text-white"
+          >
+            <p className="eyebrow font-inter text-sm uppercase">{content.help.eyebrow}</p>
             <h2 className="font-montserrat text-2xl font-semibold leading-tight text-white lg:text-[32px]">
-              {content.help.title}
+              <MaskedText text={content.help.title} />
             </h2>
-            <p className="font-inter text-base leading-[22px]">{content.help.body}</p>
-          </div>
+            <p className="reveal-after font-inter text-base leading-[22px]">{content.help.body}</p>
+          </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 gap-5 lg:mt-20 lg:grid-cols-2">
+          <Reveal variant="group" className="mt-12 grid grid-cols-1 gap-5 lg:mt-20 lg:grid-cols-2">
             {content.help.cards.map(card => (
               <div
                 key={card.title}
@@ -177,21 +195,24 @@ export default function AboutUsPage() {
                 <p className="font-inter text-base leading-[25px] text-black">{card.body}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ── Why us · Mission & Vision ── */}
       <section className="mx-auto mt-16 max-w-7xl px-6 pb-4 lg:mt-24 lg:px-8">
-        <div className="mx-auto flex max-w-[567px] flex-col items-center gap-4 text-center">
-          <p className="font-inter text-sm uppercase text-black">{content.whyUs.eyebrow}</p>
+        <Reveal variant="mask" className="mx-auto flex max-w-[567px] flex-col items-center gap-4 text-center">
+          <p className="eyebrow font-inter text-sm uppercase text-black">{content.whyUs.eyebrow}</p>
           <h2 className="max-w-[439px] font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-            {content.whyUs.title}
+            <MaskedText text={content.whyUs.title} />
           </h2>
-          <p className="font-inter text-base leading-[22px] text-black">{content.whyUs.body}</p>
-        </div>
+          <p className="reveal-after font-inter text-base leading-[22px] text-black">{content.whyUs.body}</p>
+        </Reveal>
 
-        <div className="mx-auto mt-10 grid max-w-[834px] grid-cols-1 gap-8 md:grid-cols-2 lg:mt-16">
+        <Reveal
+          variant="group"
+          className="mx-auto mt-10 grid max-w-[834px] grid-cols-1 gap-8 md:grid-cols-2 lg:mt-16"
+        >
           {content.pillars.map(pillar => (
             <div
               key={pillar.title}
@@ -206,7 +227,7 @@ export default function AboutUsPage() {
               <p className="font-inter text-base leading-[25px] text-black">{pillar.body}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
     </>
   );

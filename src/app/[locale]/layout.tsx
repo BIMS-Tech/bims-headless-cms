@@ -1,4 +1,5 @@
 import '@src/app/globals.css';
+import '@src/app/motion.css';
 import { dir } from 'i18next';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Montserrat, Urbanist } from 'next/font/google';

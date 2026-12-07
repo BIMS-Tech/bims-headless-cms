@@ -10,6 +10,7 @@ import {
   IconHouse,
   IconUsers,
 } from '@src/components/shared/icons/FigmaIcons';
+import { MaskedText, Reveal } from '@src/components/shared/motion';
 
 /**
  * Page copy, kept in one place so it can be lifted into Contentful later without
@@ -81,18 +82,22 @@ export default function ContactPage() {
           fill
           priority
           sizes="100vw"
-          className="-z-10 object-cover"
+          className="image-settle -z-10 object-cover"
         />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 pb-16 pt-32 text-center sm:pt-36 lg:gap-8 lg:px-8 lg:pb-24 lg:pt-40">
           <h1 className="max-w-[790px] font-montserrat text-[32px] font-bold leading-[1.15] text-black sm:text-5xl lg:text-[64px]">
-            {content.hero.title}
+            <MaskedText play delay={120} text={content.hero.title} />
           </h1>
-          <p className="max-w-[683px] font-inter text-base leading-[22px] text-black">
+          <p
+            className="rise-in max-w-[683px] font-inter text-base leading-[22px] text-black"
+            style={{ '--delay': '560ms' } as React.CSSProperties}
+          >
             {content.hero.body}
           </p>
           <Link
             href="#send-us-a-message"
-            className="flex h-10 items-center justify-center rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control transition-colors hover:bg-primary-dark"
+            className="rise-in press flex h-10 items-center justify-center rounded-full bg-primary px-5 font-inter text-base leading-[22px] text-white shadow-control hover:bg-primary-dark"
+            style={{ '--delay': '680ms' } as React.CSSProperties}
           >
             {content.hero.cta}
           </Link>
@@ -101,31 +106,31 @@ export default function ContactPage() {
 
       {/* ── Send Us a Message ── */}
       <section id="send-us-a-message" className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mt-16 rounded-3xl bg-white p-6 shadow-control sm:p-10 lg:mt-24 lg:p-16">
+        <Reveal className="mt-16 rounded-3xl bg-white p-6 shadow-control sm:p-10 lg:mt-24 lg:p-16">
           <div className="flex flex-col gap-6 lg:gap-12">
-            <div className="flex max-w-[586px] flex-col gap-4 lg:gap-6">
+            <Reveal variant="mask" className="flex max-w-[586px] flex-col gap-4 lg:gap-6">
               <h2 className="font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-                {content.form.title}
+                <MaskedText text={content.form.title} />
               </h2>
-              <p className="font-inter text-base leading-[22px] text-black">{content.form.body}</p>
-            </div>
+              <p className="reveal-after font-inter text-base leading-[22px] text-black">{content.form.body}</p>
+            </Reveal>
             <ContactForm />
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── Our Office ── */}
       <section className="mx-auto mt-20 max-w-7xl px-6 pb-4 lg:mt-28 lg:px-8">
-        <div className="flex flex-col items-center gap-4 text-center lg:gap-6">
+        <Reveal variant="mask" className="flex flex-col items-center gap-4 text-center lg:gap-6">
           <h2 className="font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-            {content.office.title}
+            <MaskedText text={content.office.title} />
           </h2>
-          <p className="max-w-[617px] font-inter text-base leading-[22px] text-black">
+          <p className="reveal-after max-w-[617px] font-inter text-base leading-[22px] text-black">
             {content.office.body}
           </p>
-        </div>
+        </Reveal>
 
-        <div className="mt-10 flex flex-col gap-6 lg:mt-16 lg:flex-row lg:items-stretch">
+        <Reveal variant="group" className="mt-10 flex flex-col gap-6 lg:mt-16 lg:flex-row lg:items-stretch">
           {/* Map — live Google embed. The keyless `output=embed` endpoint needs no API key;
               it 302s to /maps/embed, which sends no X-Frame-Options and so is frameable.
               Our own CSP only sets `frame-ancestors`, which governs who may embed US. */}
@@ -187,14 +192,14 @@ export default function ContactPage() {
 
               <Link
                 href="#send-us-a-message"
-                className="flex h-10 w-full max-w-[285px] items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-white font-inter text-base leading-[22px] text-white transition-colors hover:bg-white hover:text-primary"
+                className="press flex h-10 w-full max-w-[285px] items-center justify-center gap-1.5 rounded-[10px] border-[1.5px] border-white font-inter text-base leading-[22px] text-white hover:bg-white hover:text-primary"
               >
                 {content.office.cta}
-                <IconChevronRight className="h-[15px] w-[10px]" />
+                <IconChevronRight className="arrow h-[15px] w-[10px]" />
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

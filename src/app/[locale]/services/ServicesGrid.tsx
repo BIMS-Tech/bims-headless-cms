@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
+import { Reveal } from '@src/components/shared/motion';
 import { serviceGroupOrder, services, type ServiceGroup } from '@src/lib/services';
 
 type Filter = 'All' | ServiceGroup;
@@ -18,7 +19,8 @@ export const ServicesGrid = () => {
   return (
     <>
       {/* Filter pills — horizontally scrollable on narrow screens rather than wrapping */}
-      <div
+      <Reveal
+        variant="group"
         className="-mx-6 mt-10 flex gap-4 overflow-x-auto px-6 pb-2 lg:mx-0 lg:mt-12 lg:flex-wrap lg:overflow-visible lg:px-0"
         role="group"
         aria-label="Filter services by category"
@@ -41,9 +43,9 @@ export const ServicesGrid = () => {
             </button>
           );
         })}
-      </div>
+      </Reveal>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <Reveal variant="group" className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map(service => (
           <Link
             key={service.slug}
@@ -68,7 +70,7 @@ export const ServicesGrid = () => {
             </div>
           </Link>
         ))}
-      </div>
+      </Reveal>
     </>
   );
 };

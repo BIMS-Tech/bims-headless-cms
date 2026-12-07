@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { IconChevronRight, IconTarget } from '@src/components/shared/icons/FigmaIcons';
+import { MaskedText, Reveal } from '@src/components/shared/motion';
 
 /**
  * Wrike partner page. Deliberately styled to Wrike's own palette — bright green on
@@ -114,33 +115,39 @@ export default function WrikePage() {
         />
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 pb-20 pt-32 text-center sm:pt-36 lg:gap-8 lg:px-8 lg:pb-28 lg:pt-40">
           <span
-            className="inline-flex items-center rounded-full px-4 py-1.5 font-inter text-sm font-medium"
+            className="rise-in inline-flex items-center rounded-full px-4 py-1.5 font-inter text-sm font-medium"
             style={{ backgroundColor: `${WRIKE.green}1F`, color: WRIKE.green }}
           >
             {content.hero.badge}
           </span>
 
           <h1 className="max-w-[860px] font-montserrat text-[32px] font-bold leading-[1.15] text-white sm:text-5xl lg:text-[56px]">
-            {content.hero.title}
+            <MaskedText play delay={160} text={content.hero.title} />
           </h1>
-          <p className="max-w-[700px] font-inter text-base leading-[25px] text-white/80 [&]:text-white/80">
+          <p
+            className="rise-in max-w-[700px] font-inter text-base leading-[25px] text-white/80 [&]:text-white/80"
+            style={{ '--delay': '600ms' } as React.CSSProperties}
+          >
             {content.hero.body}
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-4">
+          <div
+            className="rise-in mt-2 flex flex-wrap items-center justify-center gap-4"
+            style={{ '--delay': '720ms' } as React.CSSProperties}
+          >
             <Link
               href="/contact"
-              className="flex h-11 items-center justify-center gap-1.5 rounded-full px-6 font-inter text-base font-medium transition-opacity hover:opacity-90"
+              className="press flex h-11 items-center justify-center gap-1.5 rounded-full px-6 font-inter text-base font-medium hover:opacity-90"
               style={{ backgroundColor: WRIKE.green, color: WRIKE.navy }}
             >
               {content.hero.primaryCta}
-              <IconChevronRight className="h-[15px] w-[10px]" />
+              <IconChevronRight className="arrow h-[15px] w-[10px]" />
             </Link>
             <a
               href="https://www.wrike.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-11 items-center justify-center rounded-full border-[1.5px] border-white/40 px-6 font-inter text-base font-medium text-white transition-colors hover:border-white"
+              className="press flex h-11 items-center justify-center rounded-full border-[1.5px] border-white/40 px-6 font-inter text-base font-medium text-white hover:border-white"
             >
               {content.hero.secondaryCta}
             </a>
@@ -150,15 +157,15 @@ export default function WrikePage() {
 
       {/* ── What Wrike does ── */}
       <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-        <div className="mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center">
-          <p className="font-inter text-sm uppercase text-black">{content.capabilities.eyebrow}</p>
+        <Reveal variant="mask" className="mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center">
+          <p className="eyebrow font-inter text-sm uppercase text-black">{content.capabilities.eyebrow}</p>
           <h2 className="font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-            {content.capabilities.title}
+            <MaskedText text={content.capabilities.title} />
           </h2>
-          <p className="font-inter text-base leading-[22px] text-black">{content.capabilities.body}</p>
-        </div>
+          <p className="reveal-after font-inter text-base leading-[22px] text-black">{content.capabilities.body}</p>
+        </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        <Reveal variant="group" className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {content.capabilities.items.map(item => (
             <div key={item.title} className="flex flex-col gap-4 rounded-xl bg-white p-8 shadow-card">
               <div
@@ -171,7 +178,7 @@ export default function WrikePage() {
               <p className="font-inter text-base leading-[25px] text-black">{item.body}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
 
       {/* ── Why BIMS — tinted band ── */}
@@ -180,46 +187,47 @@ export default function WrikePage() {
         style={{ marginLeft: 'calc(50% - 50vw)', backgroundColor: '#F2FBF6' }}
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
-          <div className="mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center">
-            <p className="font-inter text-sm uppercase text-black">{content.partner.eyebrow}</p>
+          <Reveal variant="mask" className="mx-auto flex max-w-[680px] flex-col items-center gap-4 text-center">
+            <p className="eyebrow font-inter text-sm uppercase text-black">{content.partner.eyebrow}</p>
             <h2 className="font-montserrat text-2xl font-semibold leading-tight text-black lg:text-[32px]">
-              {content.partner.title}
+              <MaskedText text={content.partner.title} />
             </h2>
-            <p className="font-inter text-base leading-[22px] text-black">{content.partner.body}</p>
-          </div>
+            <p className="reveal-after font-inter text-base leading-[22px] text-black">{content.partner.body}</p>
+          </Reveal>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+          <Reveal variant="group" className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:mt-12 lg:grid-cols-3">
             {content.partner.items.map(item => (
               <div key={item.title} className="flex flex-col gap-3 rounded-xl bg-white p-8 shadow-card">
                 <h3 className="font-montserrat text-xl font-semibold text-text">{item.title}</h3>
                 <p className="font-inter text-base leading-[25px] text-black">{item.body}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* ── CTA ── */}
       <section className="mx-auto max-w-7xl px-6 py-16 pb-4 lg:px-8 lg:py-24">
-        <div
+        <Reveal
+          variant="mask"
           className="flex flex-col items-center gap-6 rounded-[24px] p-10 text-center lg:p-16"
           style={{ backgroundColor: WRIKE.navy }}
         >
           <h2 className="max-w-[620px] font-montserrat text-2xl font-semibold leading-tight text-white lg:text-[32px]">
-            {content.cta.title}
+            <MaskedText text={content.cta.title} />
           </h2>
-          <p className="max-w-[620px] font-inter text-base leading-[25px] text-white/80 [&]:text-white/80">
+          <p className="reveal-after max-w-[620px] font-inter text-base leading-[25px] text-white/80 [&]:text-white/80">
             {content.cta.body}
           </p>
           <Link
             href="/contact"
-            className="flex h-11 items-center justify-center gap-1.5 rounded-full px-6 font-inter text-base font-medium transition-opacity hover:opacity-90"
+            className="reveal-after press flex h-11 items-center justify-center gap-1.5 rounded-full px-6 font-inter text-base font-medium hover:opacity-90"
             style={{ backgroundColor: WRIKE.green, color: WRIKE.navy }}
           >
             {content.cta.button}
-            <IconChevronRight className="h-[15px] w-[10px]" />
+            <IconChevronRight className="arrow h-[15px] w-[10px]" />
           </Link>
-        </div>
+        </Reveal>
       </section>
     </>
   );
